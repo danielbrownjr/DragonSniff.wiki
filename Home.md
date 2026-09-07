@@ -65,9 +65,11 @@ Missing optional fields remain missing. DragonSniff does not invent values, diag
 
 ## Current deployment status
 
-DragonSniff supports both loopback-only local operation and a direct trusted-LAN Portainer deployment using exact configured browser authorities. Persistent evidence survives browser closure and container replacement. Startup records unfinished runs as interrupted without resuming device work.
+DragonSniff supports both loopback-only local operation and a direct trusted-LAN Portainer deployment using exact configured browser authorities. The direct topology has passed a real NAS smoke test, and the former Caddy header-rewrite workaround has been retired. Persistent evidence survives browser closure and container replacement. Startup records unfinished runs as interrupted without resuming device work.
 
-The public GHCR image is currently Linux/amd64 and is published as `latest` plus immutable full-SHA tags. HTTPS deployment and the Brave LAN-download warning remain open work; trusted-host configuration is not authentication.
+The Dashboard reports **No current evidence** until the authoritative current recorder contains records; prior persistent sessions remain available through History. A browser tab can briefly report a fetch failure while its container is intentionally stopped, then recover after the service returns.
+
+The public GHCR image is currently Linux/amd64 and is published as `latest` plus immutable full-SHA tags. Direct LAN HTTP works, but HTTPS deployment and the Brave JSONL-download warning remain open work; trusted-host configuration is not authentication.
 
 ## Canonical technical documentation
 
