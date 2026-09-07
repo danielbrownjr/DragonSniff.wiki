@@ -6,9 +6,10 @@
 
 ## Start here
 
-- [Install and run DragonSniff](https://github.com/danielbrownjr/DragonSniff#run-it)
+- [Install and run DragonSniff](https://github.com/danielbrownjr/DragonSniff#install-and-run)
 - [Project README](https://github.com/danielbrownjr/DragonSniff)
-- [Open issues and roadmap](https://github.com/danielbrownjr/DragonSniff/issues)
+- [Server and container status](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/server-docker-roadmap.md)
+- [Trusted-LAN Portainer deployment](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/portainer.md)
 - [Hardware validation evidence](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/hardware-validation.md)
 
 ## User interface
@@ -20,6 +21,7 @@ The Dragon-family interface separates each kind of work:
 | **Dashboard** | Connect to an authorized Dragon device and see the current session |
 | **Thermal Capture** | Run bounded passive temperature, PID-output, and health sampling |
 | **Churn Stress** | Exercise sequential SSE connect/observe/disconnect lifecycles |
+| **History** | Review persistent sessions and download their retained evidence |
 | **Evidence** | Inspect raw and parsed endpoint, event, and run records |
 | **Laboratory** | Address-only display options at `/lab`; deliberately absent from navigation |
 
@@ -53,23 +55,25 @@ Missing optional fields remain missing. DragonSniff does not invent values, diag
 ## Safety and network boundary
 
 - The service binds to loopback by default.
+- A trusted-LAN deployment must explicitly name each accepted browser authority.
 - The browser communicates with the local DragonSniff service, not directly with the device.
 - Device access is limited to fixed read-only endpoints.
 - DragonSniff is not a generic proxy.
 - It does not issue heater, fan, motion, configuration, token, OTA, restart, or reset commands.
-- It is intended only for devices and development networks you are authorized to inspect.
+- Host/Origin validation is a backstop, not authentication. Never expose the service to the public internet or an untrusted network.
+- It is intended only for devices and trusted development networks you are authorized to inspect.
 
-## Roadmap
+## Current deployment status
 
-- [Dragon-family interface draft PR #6](https://github.com/danielbrownjr/DragonSniff/pull/6)
-- [Persistent Docker daemon mode #7](https://github.com/danielbrownjr/DragonSniff/issues/7)
+DragonSniff supports both loopback-only local operation and a direct trusted-LAN Portainer deployment using exact configured browser authorities. Persistent evidence survives browser closure and container replacement. Startup records unfinished runs as interrupted without resuming device work.
 
-The initial Docker design remains host-local, persists evidence incrementally, survives browser closure, and records interrupted runs truthfully. LAN-wide access stays out of scope until there is an intentional authentication and remote-access design.
+The public GHCR image is currently Linux/amd64 and is published as `latest` plus immutable full-SHA tags. HTTPS deployment and the Brave LAN-download warning remain open work; trusted-host configuration is not authentication.
 
 ## Canonical technical documentation
 
 The repository remains authoritative for versioned technical detail:
 
 - [Bounded SSE churn runner](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/churn-runner.md)
-- [Passive thermal capture](https://github.com/danielbrownjr/DragonSniff/blob/feature/passive-thermal-capture/docs/thermal-capture.md)
+- [Passive thermal capture](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/thermal-capture.md)
 - [Hardware validation](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/hardware-validation.md)
+- [Dragon API findings](https://github.com/danielbrownjr/DragonSniff/blob/main/docs/dragon-api-findings.md)
